@@ -1,0 +1,24 @@
+[package]
+name = "mdk-pv"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Standalone controller firmware for Hunter Douglas PowerView Gen 2 motorized blinds — runs on an nRF52840 USB dongle, no hub, no cloud"
+repository = "https://github.com/innerand/mdk-pv"
+rust-version = "1.87"
+
+[dependencies]
+pvcore = { path = "pvcore" }
+cortex-m = { version = "0.7.6", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.0"
+embassy-executor = { version = "0.10.0", features = ["platform-cortex-m", "executor-thread", "executor-interrupt"] }
+embassy-time = { version = "0.5.1" }
+embassy-nrf = { version = "0.11.0", features = ["nrf52840", "time-driver-rtc1", "time", "unstable-pac"] }
+embassy-usb = { version = "0.6.0" }
+embassy-futures = { version = "0.1.2" }
+static_cell = "2"
+portable-atomic = { version = "1", features = ["unsafe-assume-single-core"] }
+embedded-io-async = { version = "0.7", default-features = false }
+
+[profile.release]
+debug = 2

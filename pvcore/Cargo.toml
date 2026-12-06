@@ -1,0 +1,13 @@
+[package]
+name = "pvcore"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "PowerView Gen 2 protocol library: CRC-16, frame decode/build, persistence logic (shared by mdk-pv firmware and host tests)"
+repository = "https://github.com/innerand/mdk-pv"
+rust-version = "1.87"
+
+# Pure PowerView protocol + persistence logic, shared by the firmware
+# (no_std) and the host-side tests. No hardware dependencies.
+
+[dependencies]
